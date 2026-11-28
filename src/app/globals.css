@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #040406;
+  --foreground: #f5f3ef;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-space), sans-serif;
+  --font-serif: var(--font-instrument), serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #040406;
+  color: #f5f3ef;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space), sans-serif;
+  color: #f5f3ef;
+  /* Pure Blackish Tint Inside the Frame (No pink/cyan background screen wash) */
+  background-color: #050507;
+  background-image: linear-gradient(180deg, #040406 0%, #07070a 50%, #040406 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle Monochrome 35mm Texture (No colored tint) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  transform: translateZ(0);
+}
+
+/* Subtle Neutral Smoke/Charcoal Depth-of-Field Bokeh Orbs (Blackish/Neutral Tint Only) */
+.anamorphic-bokeh-pink,
+.anamorphic-bokeh-cyan,
+.anamorphic-bokeh-orange {
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.015) 45%,
+    transparent 80%
+  );
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Sunrise/Sunset Horizon Light Streak (Cyan -> Pink -> Sunset Orange) */
+.anamorphic-streak {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.25) 18%,
+    rgba(244, 114, 182, 0.75) 50%,
+    rgba(251, 146, 60, 0.35) 82%,
+    transparent 100%
+  );
+  transform: translateZ(0);
+}
+
+/* Image-Clipped Sunrise/Sunset Typography */
+.text-cinema-mask-space {
+  background-image:
+    linear-gradient(
+      135deg,
+      #67e8f9 0%,
+      #f472b6 50%,
+      #fb923c 100%
+    ),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: overlay;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-cinema-mask-horizon {
+  background-image: linear-gradient(
+    110deg,
+    #22d3ee 0%,
+    #f472b6 48%,
+    #fb923c 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-cinema-mask-mountain {
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(103, 232, 249, 0.95) 0%,
+      rgba(244, 114, 182, 0.9) 52%,
+      rgba(251, 146, 60, 0.95) 100%
+    ),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center 45%;
+  background-blend-mode: hard-light;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee, #f472b6, #fb923c);
+  border-radius: 9999px;
 }

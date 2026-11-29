@@ -105,7 +105,7 @@ const EXPERIENCE_LIST: ExperienceItem[] = [
       "AWS",
     ],
     backdrop:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
   },
   {
     index: "02 // PREVIOUS",
@@ -164,7 +164,7 @@ const EXPERIENCE_LIST: ExperienceItem[] = [
       "Docker & Jenkins",
     ],
     backdrop:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1671683886944-6478e6c84cbc?auto=format&fit=crop&w=1400&q=80",
   },
   {
     index: "03 // EDUCATION",
@@ -227,7 +227,14 @@ const PROJECTS = [
     titleItalic: "Microservices Platform",
     tagline:
       "16 Spring Boot microservices with offline continuity for 5,000+ properties, pre-aggregated SQL sum tables (30% lower latency), and Elavon/Shift4 payment gateway integrations.",
-    specs: ["JAVA 17", "SPRING BOOT 3.X", "HIBERNATE/JPA", "REACT & REDUX", "MARIADB", "SPLUNK"],
+    specs: [
+      "JAVA 17",
+      "SPRING BOOT 3.X",
+      "HIBERNATE/JPA",
+      "REACT & REDUX",
+      "MARIADB",
+      "SPLUNK",
+    ],
     impact: "20,000+ requests/min • 30% faster APIs • 85%+ unit test coverage.",
     image:
       "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
@@ -291,7 +298,8 @@ const TRAVEL_STORIES: TravelStory[] = [
     weather: "-5°C • FROZEN LAKE",
     titlePlain: "NORTH SIKKIM",
     titleItalic: "Gurudongmar & Yumthang",
-    subtitle: "High-altitude roads through Lachen, Lachung, and Yumthang Valley",
+    subtitle:
+      "High-altitude roads through Lachen, Lachung, and Yumthang Valley",
     location: "NORTH SIKKIM, INDIA",
     coords: "28.0258° N, 88.7097° E",
     date: "HIMALAYAS",
@@ -313,7 +321,8 @@ const TRAVEL_STORIES: TravelStory[] = [
     weather: "SUNSET & WATERFALLS",
     titlePlain: "MEGHALAYA",
     titleItalic: "Cherrapunji & Rainbow Falls",
-    subtitle: "Seven Sisters Waterfalls, Rainbow Falls, and Nongriat Root Bridges",
+    subtitle:
+      "Seven Sisters Waterfalls, Rainbow Falls, and Nongriat Root Bridges",
     location: "MEGHALAYA, INDIA",
     coords: "25.2702° N, 91.7323° E",
     date: "NORTHEAST INDIA",
@@ -372,7 +381,7 @@ function DepthFocusSection({
       {
         rootMargin: "-10% 0px -10% 0px",
         threshold: 0.08,
-      }
+      },
     );
 
     observer.observe(el);
@@ -398,12 +407,18 @@ export default function PortfolioPage() {
     "ABOUT" | "EXPERIENCE" | "TRAVEL" | "CONTACT"
   >("ABOUT");
 
-  const [frameOverride, setFrameOverride] = useState<FrameFormat | "AUTO">("AUTO");
+  const [frameOverride, setFrameOverride] = useState<FrameFormat | "AUTO">(
+    "AUTO",
+  );
   const [activeFrame, setActiveFrame] = useState<FrameFormat>("2.39:1");
-  const [dofPlane, setDofPlane] = useState<"FOREGROUND" | "SUBJECT" | "HORIZON">("SUBJECT");
+  const [dofPlane, setDofPlane] = useState<
+    "FOREGROUND" | "SUBJECT" | "HORIZON"
+  >("SUBJECT");
 
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [activeStoryModal, setActiveStoryModal] = useState<TravelStory | null>(null);
+  const [activeStoryModal, setActiveStoryModal] = useState<TravelStory | null>(
+    null,
+  );
   const [selectedExperience, setSelectedExperience] = useState(0);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
 
@@ -460,24 +475,28 @@ export default function PortfolioPage() {
 
       if (progressPercentRef.current) {
         progressPercentRef.current.textContent = `${String(
-          Math.round(globalRatio * 100)
+          Math.round(globalRatio * 100),
         ).padStart(3, "0")}%`;
       }
 
       if (heroSectionRef.current && scrollY < vh * 2.6) {
-        const totalHeroScroll = Math.max(1, heroSectionRef.current.offsetHeight - vh);
+        const totalHeroScroll = Math.max(
+          1,
+          heroSectionRef.current.offsetHeight - vh,
+        );
         const hRatio = Math.min(1, Math.max(0, scrollY / totalHeroScroll));
 
         const titleScale = 1 + Math.pow(hRatio * 2.8, 2.25);
-        const titleOpacity = hRatio < 0.65 ? 1 : Math.max(0, 1 - (hRatio - 0.65) * 3.2);
+        const titleOpacity =
+          hRatio < 0.65 ? 1 : Math.max(0, 1 - (hRatio - 0.65) * 3.2);
 
         const plane = dofPlaneRef.current;
         const heroBgBlur =
           plane === "FOREGROUND"
             ? 10
             : plane === "HORIZON"
-            ? 0
-            : Math.max(0, 6 - hRatio * 11);
+              ? 0
+              : Math.max(0, 6 - hRatio * 11);
 
         if (heroTitleRef.current) {
           heroTitleRef.current.style.transform = `translate3d(0,0,0) scale(${titleScale.toFixed(3)})`;
@@ -491,16 +510,21 @@ export default function PortfolioPage() {
         }
 
         if (heroStreakRef.current) {
-          heroStreakRef.current.style.opacity = String(Math.max(0.15, 1 - hRatio * 1.1));
+          heroStreakRef.current.style.opacity = String(
+            Math.max(0.15, 1 - hRatio * 1.1),
+          );
           heroStreakRef.current.style.transform = `scaleX(${(0.75 + hRatio * 0.8).toFixed(2)})`;
         }
 
         if (heroSummaryRef.current) {
-          const monoOpacity = hRatio > 0.54 ? Math.min(1, (hRatio - 0.54) * 3.0) : 0;
-          const monoY = hRatio > 0.54 ? Math.max(0, (1 - monoOpacity) * 24) : 24;
+          const monoOpacity =
+            hRatio > 0.54 ? Math.min(1, (hRatio - 0.54) * 3.0) : 0;
+          const monoY =
+            hRatio > 0.54 ? Math.max(0, (1 - monoOpacity) * 24) : 24;
           heroSummaryRef.current.style.opacity = monoOpacity.toFixed(3);
           heroSummaryRef.current.style.transform = `translate3d(0, ${monoY.toFixed(1)}px, 0)`;
-          heroSummaryRef.current.style.pointerEvents = hRatio > 0.58 ? "auto" : "none";
+          heroSummaryRef.current.style.pointerEvents =
+            hRatio > 0.58 ? "auto" : "none";
         }
       }
 
@@ -569,7 +593,12 @@ export default function PortfolioPage() {
   }, []);
 
   const cycleFrameFormat = () => {
-    const order: (FrameFormat | "AUTO")[] = ["AUTO", "2.39:1", "1.90:1", "1.43:1"];
+    const order: (FrameFormat | "AUTO")[] = [
+      "AUTO",
+      "2.39:1",
+      "1.90:1",
+      "1.43:1",
+    ];
     const next = order[(order.indexOf(frameOverride) + 1) % order.length];
     setFrameOverride(next);
     if (next !== "AUTO") {
@@ -600,7 +629,7 @@ export default function PortfolioPage() {
         masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
         masterGain.gain.exponentialRampToValueAtTime(
           0.06,
-          ctx.currentTime + 2.0
+          ctx.currentTime + 2.0,
         );
         masterGain.connect(ctx.destination);
 
@@ -630,7 +659,7 @@ export default function PortfolioPage() {
         const ctx = audioCtxRef.current;
         droneGainRef.current.gain.exponentialRampToValueAtTime(
           0.0001,
-          ctx.currentTime + 0.6
+          ctx.currentTime + 0.6,
         );
         setTimeout(() => {
           ctx.close();
@@ -655,7 +684,12 @@ export default function PortfolioPage() {
         ref={bokehLayerRef}
         className="pointer-events-none fixed inset-0 z-30 overflow-hidden transition-opacity duration-500 will-change-transform"
         style={{
-          opacity: dofPlane === "FOREGROUND" ? 0.95 : dofPlane === "SUBJECT" ? 0.65 : 0.3,
+          opacity:
+            dofPlane === "FOREGROUND"
+              ? 0.95
+              : dofPlane === "SUBJECT"
+                ? 0.65
+                : 0.3,
         }}
       >
         <div className="anamorphic-bokeh-pink absolute -top-16 left-[6%] w-72 h-[420px]" />
@@ -754,8 +788,8 @@ export default function PortfolioPage() {
                 {plane === "FOREGROUND"
                   ? "NEAR"
                   : plane === "SUBJECT"
-                  ? "MID"
-                  : "FAR"}
+                    ? "MID"
+                    : "FAR"}
               </button>
             ))}
           </div>
@@ -844,7 +878,7 @@ export default function PortfolioPage() {
             }}
           >
             <img
-              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80"
+              src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?auto=format&fit=crop&w=1600&q=80"
               alt="Background"
               className="h-full w-full object-cover object-center brightness-90 contrast-115"
             />
@@ -863,7 +897,7 @@ export default function PortfolioPage() {
             ref={heroTitleRef}
             className="relative z-10 flex flex-col items-center justify-center text-center px-4 pointer-events-none will-change-[transform,opacity]"
           >
-            <div className="mb-5 flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 rounded-full border border-white/15 bg-black/60 font-mono text-[10px] tracking-[0.28em] uppercase text-pink-300">
+            <div className="mb-5 flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 font-mono text-[10px] tracking-[0.28em] uppercase text-pink-300">
               <span>SOFTWARE ENGINEER III @ WALMART</span>
               <span className="text-zinc-600">|</span>
               <span className="text-cyan-300">EX-SABRE HOSPITALITY</span>
@@ -911,10 +945,16 @@ export default function PortfolioPage() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-sm sm:text-base text-zinc-200 leading-relaxed font-normal">
-              Full Stack Software Engineer with 3+ years of experience building scalable Java microservices and responsive React.js web applications. Currently working as{" "}
+              Full Stack Software Engineer with 3+ years of experience building
+              scalable Java microservices and responsive React.js web
+              applications. Currently working as{" "}
               <span className="text-white font-semibold">SE 3 at Walmart</span>{" "}
               (previously at{" "}
-              <span className="text-white font-semibold">Sabre Hospitality</span>), with a strong focus on backend architecture, secure payment integrations, and high system availability.
+              <span className="text-white font-semibold">
+                Sabre Hospitality
+              </span>
+              ), with a strong focus on backend architecture, secure payment
+              integrations, and high system availability.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -994,7 +1034,9 @@ export default function PortfolioPage() {
                     </h3>
                     <div className="flex items-center justify-between text-xs font-mono tracking-[0.14em] text-cyan-300 mt-1.5">
                       <span>{item.company}</span>
-                      <span className="text-zinc-400 text-[10px]">{item.location}</span>
+                      <span className="text-zinc-400 text-[10px]">
+                        {item.location}
+                      </span>
                     </div>
                   </button>
                 );
@@ -1162,7 +1204,9 @@ export default function PortfolioPage() {
                       : "border-white/15 hover:border-pink-400/70 opacity-100 blur-0 scale-100"
                   }`}
                 >
-                  <div className={`relative w-full ${project.aspectClass} overflow-hidden bg-[#040406]`}>
+                  <div
+                    className={`relative w-full ${project.aspectClass} overflow-hidden bg-[#040406]`}
+                  >
                     <img
                       src={project.image}
                       alt={project.titlePlain}
@@ -1190,7 +1234,9 @@ export default function PortfolioPage() {
                         {project.titlePlain}{" "}
                         <span
                           className="font-serif italic font-normal lowercase text-pink-300 block sm:inline"
-                          style={{ fontFamily: "var(--font-instrument), serif" }}
+                          style={{
+                            fontFamily: "var(--font-instrument), serif",
+                          }}
                         >
                           {project.titleItalic}
                         </span>
@@ -1359,7 +1405,9 @@ export default function PortfolioPage() {
                           {scene.titlePlain}{" "}
                           <span
                             className={`font-serif italic font-normal lowercase text-3xl sm:text-6xl lg:text-7xl bg-gradient-to-r ${scene.accent} bg-clip-text text-transparent`}
-                            style={{ fontFamily: "var(--font-instrument), serif" }}
+                            style={{
+                              fontFamily: "var(--font-instrument), serif",
+                            }}
                           >
                             {scene.titleItalic}
                           </span>
@@ -1443,22 +1491,6 @@ export default function PortfolioPage() {
                 Road trips and mountain trekking across India.
               </p>
             </div>
-
-            <div className="p-7 rounded-2xl border border-white/10 bg-[#08080c]/90 hover:border-orange-400/50 transition-colors shadow-lg">
-              <Sparkles className="w-6 h-6 text-orange-400 mb-4" />
-              <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-zinc-400">
-                TECH
-              </div>
-              <h4
-                className="font-display text-xl font-bold uppercase mt-1"
-                style={{ fontFamily: "var(--font-syne), sans-serif" }}
-              >
-                AI & AUTOMATION
-              </h4>
-              <p className="mt-3 text-sm text-zinc-300 leading-relaxed">
-                Exploring LLMs, Ollama, and browser automation tools.
-              </p>
-            </div>
           </div>
         </DepthFocusSection>
       </section>
@@ -1521,7 +1553,8 @@ export default function PortfolioPage() {
               ANURAG • SOFTWARE ENGINEER III @ WALMART • EX-SABRE HOSPITALITY
             </p>
             <p>
-              B.E. COMPUTER SCIENCE & ENGINEERING — SIDDAGANGA INSTITUTE OF TECHNOLOGY (CGPA: 9.62 / 10.0)
+              B.E. COMPUTER SCIENCE & ENGINEERING — SIDDAGANGA INSTITUTE OF
+              TECHNOLOGY (CGPA: 9.62 / 10.0)
             </p>
           </div>
         </DepthFocusSection>
